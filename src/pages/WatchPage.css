@@ -1,0 +1,766 @@
+
+/* =========================
+   YOUTUBE WATCH PAGE
+========================= */
+
+.watch-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #0f0f0f;
+  color: #f1f1f1;
+}
+
+.watch-page .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+}
+
+/* Main two-column layout */
+
+.watch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 24px;
+  width: 100%;
+  max-width: 1900px;
+  margin: 0 auto;
+  padding: 24px 30px;
+}
+
+.watch-main {
+  min-width: 0;
+}
+
+/* Video player */
+
+.watch-video-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+  border-radius: 12px;
+}
+
+/* Video title */
+
+.watch-title {
+  margin: 18px 0 14px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #f1f1f1;
+}
+
+/* Channel information */
+
+.watch-channel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin: 16px 0;
+}
+
+.watch-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: #606060;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.watch-channel-name {
+  flex: 1;
+  min-width: 100px;
+  font-size: 14px;
+}
+
+/* Video action buttons */
+
+.watch-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.watch-actions button {
+  background: #272727;
+  color: #f1f1f1;
+  border: none;
+  border-radius: 22px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.watch-actions button:hover {
+  background: #3f3f3f;
+}
+
+/* Description */
+
+.watch-description {
+  background: #272727;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 18px 0 28px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.watch-description p {
+  margin: 0;
+}
+
+/* Comments */
+
+.watch-comments {
+  margin-top: 28px;
+}
+
+.watch-comments h3 {
+  font-size: 20px;
+  margin-bottom: 22px;
+}
+
+.comment-sort {
+  margin-bottom: 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.comment-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.comment-form input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: white;
+  border: none;
+  border-bottom: 1px solid #555;
+  padding: 12px 4px;
+  outline: none;
+  font-size: 14px;
+}
+
+.comment-form input:focus {
+  border-bottom: 2px solid white;
+}
+
+.comment-form button {
+  background: #3ea6ff;
+  color: #0f0f0f;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.comment-form button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.comment-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.comment-item strong {
+  font-size: 14px;
+}
+
+.comment-item p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Recommended videos */
+
+.watch-recommendations {
+  min-width: 0;
+}
+
+.watch-recommendations h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.recommended-video {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  min-width: 0;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.recommended-video:hover {
+  background: #202020;
+}
+
+.recommended-thumbnail {
+  display: block;
+  width: 46%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #222;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+
+.recommended-info {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 5px 2px 0;
+}
+
+.recommended-info h4 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+
+.recommended-info p {
+  color: #aaa;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Loading */
+
+.watch-loading {
+  color: white;
+  padding: 30px;
+  text-align: center;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .watch-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .recommended-thumbnail {
+    width: 44%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 750px) {
+  .watch-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 12px;
+  }
+
+  .watch-recommendations {
+    margin-top: 5px;
+  }
+
+  .watch-title {
+    font-size: 18px;
+  }
+
+  .watch-channel {
+    gap: 9px;
+  }
+
+  .watch-actions {
+    width: 100%;
+  }
+
+  .watch-actions button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .recommended-thumbnail {
+    width: 42%;
+  }
+
+  .recommended-info h4 {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .watch-actions {
+    gap: 6px;
+  }
+
+  .watch-actions button {
+    padding: 8px 10px;
+  }
+
+  .recommended-thumbnail {
+    width: 40%;
+  }
+}
+
+/* =========================
+   CUSTOM YOUTUBE VIDEO PLAYER
+========================= */
+
+.custom-player {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+  border-radius: 12px;
+}
+
+.custom-player .watch-video-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+}
+
+.player-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 35px 14px 12px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+}
+
+.player-progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  appearance: none;
+  background: linear-gradient(
+    to right,
+    #f00 var(--progress),
+    #777 var(--progress)
+  );
+  border-radius: 10px;
+}
+
+.player-progress::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #f00;
+  border-radius: 50%;
+}
+
+.player-progress::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #f00;
+  border: none;
+  border-radius: 50%;
+}
+
+.player-control-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.player-left-controls,
+.player-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.player-control-buttons button {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.player-control-buttons button:hover {
+  color: #ddd;
+}
+
+.player-control-buttons button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.player-time {
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.player-volume {
+  width: 75px;
+  accent-color: white;
+  cursor: pointer;
+}
+
+.player-right-controls span {
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .player-controls {
+    padding: 25px 9px 8px;
+  }
+
+  .player-left-controls,
+  .player-right-controls {
+    gap: 8px;
+  }
+
+  .player-control-buttons button {
+    font-size: 17px;
+  }
+
+  .player-time {
+    font-size: 10px;
+  }
+
+  .player-volume {
+    width: 45px;
+  }
+}
+
+/* YouTube player additional controls */
+
+.custom-player {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+  border-radius: 12px;
+}
+
+.custom-player .watch-video-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+}
+
+.center-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90px;
+  height: 90px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: white;
+  font-size: 38px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.center-play-button:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.player-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 35px 16px 12px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  z-index: 3;
+}
+
+.player-progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  appearance: none;
+  background: linear-gradient(
+    to right,
+    #f00 var(--progress),
+    #777 var(--progress)
+  );
+  border-radius: 10px;
+}
+
+.player-progress::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: red;
+  border-radius: 50%;
+}
+
+.player-progress::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: red;
+  border: none;
+  border-radius: 50%;
+}
+
+.player-control-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-left-controls,
+.player-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.player-control-buttons button {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.player-control-buttons button:hover {
+  color: #ccc;
+}
+
+.player-control-buttons button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.player-time {
+  color: white;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.player-right-controls button {
+  min-width: 30px;
+}
+
+.player-right-controls button.caption-active {
+  color: #3ea6ff;
+}
+
+.player-small-toggle {
+  border-radius: 20px !important;
+  background: #333 !important;
+  font-size: 15px !important;
+}
+
+.player-small-toggle.active {
+  background: #555 !important;
+}
+
+.player-settings-wrapper {
+  position: relative;
+}
+
+.player-settings-menu {
+  position: absolute;
+  bottom: 45px;
+  right: 0;
+  width: 180px;
+  padding: 12px;
+  background: #282828;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.player-settings-menu strong {
+  color: white;
+  font-size: 13px;
+  padding: 8px;
+}
+
+.player-settings-menu button {
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+.player-settings-menu button:hover,
+.player-settings-menu button.selected-speed {
+  background: #454545;
+  color: white;
+}
+
+.custom-player.theatre-mode {
+  border-radius: 0;
+}
+
+.custom-player.theatre-mode .watch-video-player {
+  aspect-ratio: 21 / 9;
+}
+
+
+/* ===== FINAL MOBILE WATCH PAGE FIX ===== */
+
+@media screen and (max-width: 750px) {
+
+  .watch-page {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  .watch-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 !important;
+    gap: 24px;
+    box-sizing: border-box;
+  }
+
+  .watch-main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Video container */
+  .custom-player {
+    position: relative;
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    overflow: hidden;
+    border-radius: 0;
+    box-sizing: border-box;
+  }
+
+  /* Actual video */
+  .custom-player .watch-video-player {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    aspect-ratio: auto !important;
+    object-fit: contain;
+    background: #000;
+  }
+
+  /* Disable wide theatre ratio on mobile */
+  .custom-player.theatre-mode,
+  .custom-player.theatre-mode .watch-video-player {
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .watch-title,
+  .watch-channel,
+  .watch-description,
+  .watch-comments {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .watch-recommendations {
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px;
+    box-sizing: border-box;
+  }
+
+  .recommended-thumbnail {
+    width: 42%;
+  }
+
+  .player-controls {
+    padding: 20px 8px 7px;
+  }
+
+  .player-control-buttons {
+    gap: 4px;
+  }
+
+  .player-left-controls,
+  .player-right-controls {
+    gap: 5px;
+  }
+
+  .player-control-buttons button {
+    font-size: 14px;
+  }
+
+  .player-volume {
+    width: 35px;
+  }
+
+  .player-time {
+    font-size: 9px;
+  }
+}
+
+@media screen and (max-width: 750px) {
+  .player-controls {
+    padding-left: 12px !important;
+    padding-right: 16px !important;
+  }
+
+  .player-control-buttons {
+    padding-right: 8px;
+    box-sizing: border-box;
+  }
+
+  .player-right-controls {
+    padding-right: 6px;
+    gap: 8px;
+  }
+
+  .player-right-controls button {
+    padding: 6px !important;
+  }
+}

@@ -1,19 +1,26 @@
 
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 import VideoCard from "../components/VideoCard";
 import Categories from "../components/Categories";
 import UploadModal from "../components/UploadModal";
-import VideoPlayerModal from "../components/VideoPlayerModal";
 
 function HomePage() {
+  const navigate = useNavigate();
+
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [selectedVideo, setSelectedVideo] = useState(null);
+
+  const handleVideoClick = (video) => {
+    navigate(`/watch/${video._id}`, {
+      state: { video },
+    });
+  };
 
   const toggleSidebar = () => {
     setIsSidebarOpen((previous) => !previous);
@@ -31,6 +38,7 @@ function HomePage() {
         if (!response.ok) {
           throw new Error("Failed to load videos");
         }
+
         const data = await response.json();
         setVideos(data);
       } catch (error) {
@@ -45,16 +53,13 @@ function HomePage() {
 
   return (
     <div className={isSidebarOpen ? "page sidebar-collapsed" : "page"}>
-     <Navbar
-     
-  onMenuClick={toggleSidebar}
-  onVideoSelect={setSelectedVideo}
-  onUploadClick={() => {
-    alert("Create button clicked!");
-    setIsUploadOpen(true);
-  }}
-/>
-      
+      <Navbar
+        onMenuClick={toggleSidebar}
+        onUploadClick={() => {
+          alert("Create button clicked!");
+          setIsUploadOpen(true);
+        }}
+      />
 
       <Categories />
 
@@ -77,13 +82,13 @@ function HomePage() {
             ) : videos.length === 0 ? (
               <p>No videos uploaded yet.</p>
             ) : (
-            videos.map((video) => (
-  <VideoCard
-    key={video._id}
-    video={video}
-    onVideoClick={setSelectedVideo}
-  />
-))
+              videos.map((video) => (
+                <VideoCard
+                  key={video._id}
+                  video={video}
+                  onVideoClick={handleVideoClick}
+                />
+              ))
             )}
           </section>
         </main>
@@ -95,12 +100,6 @@ function HomePage() {
           onUploadSuccess={handleUploadSuccess}
         />
       )}
-      {selectedVideo && (
-  <VideoPlayerModal
-    video={selectedVideo}
-    onClose={() => setSelectedVideo(null)}
-  />
-)}
     </div>
   );
 }

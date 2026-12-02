@@ -5,6 +5,7 @@ import Login from "../pages/Login.jsx";
 import Register from "../pages/Register.jsx";
 import SearchResults from "../pages/SearchResults.jsx";
 import Chatbot from "../components/Chatbot.jsx";
+import WatchPage from "../pages/WatchPage.jsx";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/search" element={<SearchResults />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/watch/:id" element={<WatchPage />} />
       </Routes>
 
       <Chatbot />
