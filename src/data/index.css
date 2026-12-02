@@ -1252,3 +1252,1312 @@ button {
   }
 }
 
+/* =========================
+   UPDATED YOUTUBE NAVBAR
+========================= */
+
+.navbar {
+  height: 65px;
+  width: 100%;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #0f0f0f;
+  position: sticky;
+  top: 0;
+  z-index: 300;
+}
+
+.navbar .menu-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  color: #f1f1f1;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.youtube-logo-icon {
+  width: 32px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.youtube-logo-text {
+  color: #f1f1f1;
+}
+
+.navbar .search-container {
+  position: relative;
+  width: 45%;
+  max-width: 700px;
+  min-width: 150px;
+  flex: 1;
+  z-index: 400;
+}
+
+.navbar .search-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 42px;
+  border: 1px solid #303030;
+  border-radius: 25px;
+  overflow: hidden;
+  background: #121212;
+}
+
+.navbar .search-box:focus-within {
+  border-color: #3f3f3f;
+}
+
+.navbar .search-box input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 18px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+}
+
+.navbar .search-box input::placeholder {
+  color: #888;
+}
+
+.navbar .search-box .search-submit {
+  width: 64px;
+  min-width: 64px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #222;
+  border: none;
+  border-left: 1px solid #303030;
+  color: white;
+  cursor: pointer;
+}
+
+.navbar .search-box .search-submit:hover {
+  background: #303030;
+}
+
+.navbar .search-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 8px 0;
+  background: #282828;
+  border: 1px solid #3f3f3f;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.navbar .search-suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  color: white;
+  cursor: pointer;
+}
+
+.navbar .search-suggestion-item:hover {
+  background: #3f3f3f;
+}
+
+.navbar .search-suggestion-item button {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.navbar .search-message {
+  padding: 12px 16px;
+  color: #aaa;
+}
+
+.navbar .navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.navbar .navbar-actions button {
+  color: white;
+  cursor: pointer;
+}
+
+.navbar .mic-btn {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #272727 !important;
+}
+
+.navbar .mic-btn:hover,
+.navbar .notification-btn:hover {
+  background: #3f3f3f !important;
+}
+
+.navbar .create-btn {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 25px;
+  background: #272727 !important;
+  color: white;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.navbar .create-btn:hover {
+  background: #3f3f3f !important;
+}
+
+.navbar .notification-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.navbar .notification-badge {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  padding: 1px 5px;
+  border: 2px solid #0f0f0f;
+  border-radius: 12px;
+  background: #c90028;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.navbar .profile {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #65a832;
+  color: white;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.navbar .signin-btn {
+  color: #3ea6ff;
+  border: 1px solid #3ea6ff;
+  border-radius: 22px;
+  padding: 9px 15px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar .profile-dropdown {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 260px;
+  padding: 18px;
+  background: #282828;
+  border-radius: 12px;
+  z-index: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.navbar .profile-dropdown p {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.navbar .profile-dropdown hr {
+  border: 0;
+  border-top: 1px solid #444;
+  margin: 12px 0;
+}
+
+.navbar .profile-dropdown button {
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.navbar .profile-dropdown button:hover {
+  background: #3f3f3f;
+}
+
+.navbar .mobile-search-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    gap: 12px;
+    padding: 0 14px;
+  }
+
+  .navbar .logo {
+    font-size: 19px;
+  }
+
+  .navbar .navbar-actions {
+    gap: 9px;
+  }
+
+  .navbar .search-container {
+    width: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    height: 60px;
+    padding: 0 10px;
+    gap: 9px;
+  }
+
+  .navbar .logo {
+    font-size: 17px;
+    gap: 5px;
+  }
+
+  .youtube-logo-icon {
+    width: 29px;
+  }
+
+  .navbar .mobile-search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    padding: 7px;
+    flex-shrink: 0;
+  }
+
+  .navbar .search-container {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 10px 12px;
+    background: #0f0f0f;
+  }
+
+  .navbar .search-container.mobile-search-active {
+    display: block;
+  }
+
+  .navbar .search-box {
+    height: 40px;
+  }
+
+  .navbar .search-box .search-submit {
+    width: 44px;
+    min-width: 44px;
+  }
+
+  .navbar .search-suggestions {
+    top: 55px;
+    width: calc(100% - 24px);
+  }
+
+  .navbar .navbar-actions {
+    gap: 7px;
+  }
+
+  .navbar .mic-btn,
+  .navbar .notification-btn {
+    display: none;
+  }
+
+  .navbar .create-btn {
+    height: 36px;
+    padding: 0 9px;
+    font-size: 13px;
+  }
+
+  .navbar .profile {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .navbar .signin-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
+
+/* =========================
+   YOUTUBE STYLE NAVBAR
+========================= */
+
+.navbar {
+  height: 65px;
+  width: 100%;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #0f0f0f;
+  position: sticky;
+  top: 0;
+  z-index: 300;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-shrink: 0;
+}
+
+.menu-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.menu-btn svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #f1f1f1;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+}
+
+.youtube-logo-icon {
+  width: 34px;
+  height: 27px;
+  display: block;
+}
+
+.search-container {
+  position: relative;
+  width: 45%;
+  max-width: 700px;
+  min-width: 150px;
+  z-index: 500;
+  flex: 1;
+}
+
+.search-container .search-box {
+  width: 100%;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #121212;
+  border: 1px solid #303030;
+  border-radius: 25px;
+}
+
+.search-container .search-box:focus-within {
+  border-color: #3f3f3f;
+}
+
+.search-container .search-box input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 18px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 16px;
+}
+
+.search-container .search-box input::placeholder {
+  color: #888;
+}
+
+.search-container .search-box .search-submit {
+  width: 64px;
+  min-width: 64px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #222;
+  border: none;
+  border-left: 1px solid #303030;
+  color: white;
+  cursor: pointer;
+}
+
+.search-container .search-box .search-submit:hover {
+  background: #303030;
+}
+
+.search-container .search-submit svg,
+.search-container .search-suggestion-item svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.search-container .search-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 8px 0;
+  background: #282828;
+  border: 1px solid #3f3f3f;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.search-container .search-suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  color: #f1f1f1;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.search-container .search-suggestion-item:hover {
+  background: #3f3f3f;
+}
+
+.search-container .suggestion-text {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.search-container .suggestion-channel {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.search-container .search-suggestion-item button {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.search-container .search-message {
+  padding: 14px 18px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.navbar-actions button {
+  color: white;
+  cursor: pointer;
+}
+
+.mic-btn {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #272727;
+}
+
+.mic-btn:hover,
+.create-btn:hover {
+  background: #3f3f3f !important;
+}
+
+.mic-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.create-btn {
+  height: 40px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #272727 !important;
+  border: none;
+  border-radius: 22px;
+  color: white;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.create-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.notification-btn {
+  width: 42px;
+  height: 42px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+}
+
+.notification-btn svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.notification-badge {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #c90024;
+  color: white;
+  border: 2px solid #0f0f0f;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.profile {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #65a83f !important;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.signin-btn {
+  color: #3ea6ff;
+  border: 1px solid #3ea6ff;
+  border-radius: 22px;
+  padding: 9px 15px;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 260px;
+  padding: 18px;
+  background: #282828;
+  border-radius: 12px;
+  z-index: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.profile-dropdown p {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.profile-dropdown hr {
+  border: 0;
+  border-top: 1px solid #444;
+  margin: 12px 0;
+}
+
+.profile-dropdown button {
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.profile-dropdown button:hover {
+  background: #3f3f3f;
+}
+
+.mobile-search-btn {
+  display: none;
+}
+
+/* MOBILE NAVBAR */
+
+@media (max-width: 600px) {
+  .navbar {
+    height: 60px;
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .navbar-left {
+    gap: 8px;
+  }
+
+  .menu-btn {
+    width: 34px;
+    height: 38px;
+  }
+
+  .logo {
+    font-size: 17px;
+    gap: 3px;
+  }
+
+  .youtube-logo-icon {
+    width: 27px;
+    height: 22px;
+  }
+
+  .mobile-search-btn {
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .mobile-search-btn svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .search-container {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 10px 12px;
+    background: #0f0f0f;
+  }
+
+  .search-container.mobile-search-active {
+    display: block;
+  }
+
+  .search-container .search-box {
+    height: 40px;
+  }
+
+  .search-container .search-submit {
+    width: 44px !important;
+    min-width: 44px !important;
+  }
+
+  .search-container .search-suggestions {
+    top: 55px;
+    width: calc(100% - 24px);
+  }
+
+  .navbar-actions {
+    gap: 7px;
+  }
+
+  .navbar-actions .mic-btn,
+  .navbar-actions .notification-btn {
+    display: none;
+  }
+
+  .create-btn {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .create-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .profile {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+
+  .signin-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
+/* =====================================================
+   YOUTUBE STYLE HEADER  (index.css ke SABSE NEECHE paste karo)
+   Purane navbar CSS ko override karta hai.
+   ===================================================== */
+
+nav.navbar {
+  height: 65px;
+  width: 100%;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #0f0f0f;
+  position: sticky;
+  top: 0;
+  z-index: 300;
+}
+
+/* ---------- left: menu + logo ---------- */
+nav.navbar .navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+/* purani CSS ka ".logo span" wala laal background yahan band kiya */
+nav.navbar .logo span {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: #f1f1f1;
+  font-size: inherit;
+}
+
+/* logo ke upar chhota country code "PK" */
+nav.navbar .logo .logo-country {
+  align-self: flex-start;
+  margin: -4px 0 0 2px;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  line-height: 1;
+}
+
+/* ---------- center: search + mic ---------- */
+nav.navbar .navbar-center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+nav.navbar .search-container {
+  position: relative;
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 640px;
+  padding: 0;
+  background: transparent;
+  z-index: 500;
+}
+
+nav.navbar .search-container .search-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  overflow: hidden;
+  background: #121212;
+  border: 1px solid #303030;
+  border-radius: 40px;
+}
+
+nav.navbar .search-container .search-box:focus-within {
+  border-color: #3ea6ff;
+}
+
+nav.navbar .search-container .search-box input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 16px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  color: #f1f1f1;
+  font-size: 16px;
+}
+
+nav.navbar .search-container .search-box input::placeholder {
+  color: #888;
+}
+
+nav.navbar .search-container .search-box .search-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  min-width: 64px;
+  height: 100%;
+  background: #222;
+  border: none;
+  border-left: 1px solid #303030;
+  border-radius: 0;
+  color: #f1f1f1;
+  cursor: pointer;
+}
+
+nav.navbar .search-container .search-box .search-submit:hover {
+  background: #303030;
+}
+
+nav.navbar .search-submit svg,
+nav.navbar .mobile-search-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* search dropdown */
+nav.navbar .search-container .search-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 8px 0;
+  background: #282828;
+  border: 1px solid #3f3f3f;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+nav.navbar .search-container .search-suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  background: transparent;
+  color: #f1f1f1;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+nav.navbar .search-container .search-suggestion-item:hover {
+  background: #3f3f3f;
+}
+
+nav.navbar .search-suggestion-item svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #aaa;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* mic: search ke bilkul saath, gol button */
+nav.navbar .mic-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: #272727 !important;
+  border: none;
+  border-radius: 50%;
+  color: #f1f1f1;
+  cursor: pointer;
+}
+
+nav.navbar .mic-btn:hover {
+  background: #3f3f3f !important;
+}
+
+nav.navbar .mic-btn svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- right: Create, bell, avatar ---------- */
+nav.navbar .navbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+nav.navbar .create-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  background: #272727 !important;
+  border: none;
+  border-radius: 40px;
+  color: #f1f1f1;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+nav.navbar .create-btn:hover {
+  background: #3f3f3f !important;
+}
+
+nav.navbar .create-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+nav.navbar .notification-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: #f1f1f1;
+  cursor: pointer;
+}
+
+nav.navbar .notification-btn:hover {
+  background: #272727;
+}
+
+nav.navbar .notification-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+nav.navbar .notification-badge {
+  position: absolute;
+  top: 1px;
+  right: -4px;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #cc0000;
+  color: #fff;
+  border: 2px solid #0f0f0f;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+nav.navbar .profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #65a83f !important;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+nav.navbar .signin-btn {
+  padding: 8px 15px;
+  color: #3ea6ff;
+  border: 1px solid #3ea6ff;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav.navbar .mobile-search-btn {
+  display: none;
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 900px) {
+  nav.navbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  nav.navbar .navbar-left {
+    gap: 10px;
+  }
+
+  nav.navbar .navbar-center {
+    gap: 8px;
+  }
+
+  nav.navbar .navbar-actions {
+    gap: 8px;
+  }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 600px) {
+  nav.navbar {
+    height: 60px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  nav.navbar .navbar-left {
+    gap: 4px;
+  }
+
+  nav.navbar .logo .logo-country {
+    display: none;
+  }
+
+  nav.navbar .navbar-center {
+    flex: 0;
+  }
+
+  nav.navbar .mic-btn {
+    display: none;
+  }
+
+  nav.navbar .notification-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  nav.navbar .notification-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  nav.navbar .mobile-search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-left: auto;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    color: #f1f1f1;
+    cursor: pointer;
+  }
+
+  /* search bar hamburger dabane par niche khulti hai */
+  nav.navbar .search-container {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    padding: 10px 12px;
+    background: #0f0f0f;
+  }
+
+  nav.navbar .search-container.mobile-search-active {
+    display: block;
+  }
+
+  nav.navbar .search-container .search-suggestions {
+    top: 56px;
+    left: 12px;
+    width: calc(100% - 24px);
+    max-height: 300px;
+  }
+
+  nav.navbar .navbar-actions {
+    gap: 6px;
+  }
+
+  /* chhoti screen par Create sirf "+" icon dikhata hai */
+  nav.navbar .create-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+
+  nav.navbar .create-btn span {
+    display: none;
+  }
+
+  nav.navbar .create-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  nav.navbar .profile {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  nav.navbar .signin-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
