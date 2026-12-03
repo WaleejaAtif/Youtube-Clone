@@ -6,6 +6,7 @@ import Sidebar from "../components/Sidebar";
 import VideoCard from "../components/VideoCard";
 import Categories from "../components/Categories";
 import UploadModal from "../components/UploadModal";
+import VideoSkeleton from "../components/VideoSkeleton";
 
 function HomePage() {
   const navigate = useNavigate();
@@ -76,7 +77,9 @@ function HomePage() {
         <main className="content-area">
           <section className="video-grid">
             {loading ? (
-              <p>Loading videos...</p>
+              Array.from({ length: 8 }).map((_, index) => (
+                <VideoSkeleton key={index} />
+              ))
             ) : error ? (
               <p>{error}</p>
             ) : videos.length === 0 ? (

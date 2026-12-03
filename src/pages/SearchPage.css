@@ -1,0 +1,44 @@
+
+.search-page {
+  min-height: 100vh;
+  background: #0f0f0f;
+  color: #fff;
+}
+
+.search-results-container {
+  padding: 24px 32px;
+}
+
+.search-results-container h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.search-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px 16px;
+}
+
+.search-status,
+.search-empty {
+  text-align: center;
+  margin-top: 60px;
+  color: #aaa;
+}
+
+.search-empty h3 {
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  .search-results-container {
+    padding: 16px;
+  }
+
+  .search-results-grid {
+    grid-template-columns: 1fr;
+  }
+}

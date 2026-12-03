@@ -2561,3 +2561,92 @@ nav.navbar .mobile-search-btn {
     font-size: 12px;
   }
 }
+/* Recent search with video thumbnail */
+
+.history-item {
+  min-height: 62px !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.history-thumbnail {
+  width: 75px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: #3f3f3f;
+}
+
+.history-icon {
+  width: 75px;
+  text-align: center;
+  color: #aaa;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.history-item .suggestion-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-item button {
+  flex-shrink: 0;
+}
+
+.suggestion-skeleton-list {
+  padding: 5px 0;
+}
+
+.suggestion-skeleton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+}
+
+.suggestion-skeleton-icon,
+.suggestion-skeleton-line,
+.suggestion-skeleton-thumbnail {
+  background: linear-gradient(
+    90deg,
+    #e5e5e5 25%,
+    #f5f5f5 50%,
+    #e5e5e5 75%
+  );
+  background-size: 200% 100%;
+  animation: suggestion-loading 1.4s infinite;
+}
+
+.suggestion-skeleton-icon {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.suggestion-skeleton-line {
+  height: 12px;
+  width: 65%;
+  border-radius: 6px;
+  flex: 1;
+}
+
+.suggestion-skeleton-thumbnail {
+  width: 40px;
+  height: 24px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+@keyframes suggestion-loading {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}

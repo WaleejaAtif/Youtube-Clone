@@ -1,9 +1,38 @@
+
 import { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Search, Mic } from "lucide-react";
 
 const MAX_HISTORY = 10;
 const SUGGESTION_LIMIT = 8;
 const REFRESH_TIME = 30 * 1000;
+
+function getThumbnail(video) {
+  if (!video) return "";
+
+  const thumbnail =
+    video.thumbnail ||
+    video.thumbnailUrl ||
+    video.thumbnailURL ||
+    video.thumbnail_url ||
+    video.image ||
+    video.imageUrl ||
+    video.imageURL;
+
+  if (typeof thumbnail === "string") return thumbnail;
+
+  if (typeof thumbnail === "object" && thumbnail !== null) {
+    return (
+      thumbnail.url ||
+      thumbnail.secure_url ||
+      thumbnail.src ||
+      thumbnail.path ||
+      ""
+    );
+  }
+
+  return "";
+}
 
 function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
   const navigate = useNavigate();
@@ -27,13 +56,19 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
   const [allVideos, setAllVideos] = useState([]);
   const [videosLoaded, setVideosLoaded] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [showAll, setShowAll] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
 
   const [searchHistory, setSearchHistory] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("searchHistory"));
-      return Array.isArray(saved) ? saved : [];
+
+      if (!Array.isArray(saved)) return [];
+
+      return saved.map((item) =>
+        typeof item === "string"
+          ? { text: item, video: null }
+          : item
+      );
     } catch {
       return [];
     }
@@ -43,11 +78,15 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
 
   const loadVideos = async () => {
     if (loadingRef.current) return;
+
     loadingRef.current = true;
 
     try {
       const response = await fetch("/api/videos");
-      if (!response.ok) throw new Error("Could not load videos");
+
+      if (!response.ok) {
+        throw new Error("Could not load videos");
+      }
 
       const data = await response.json();
 
@@ -69,14 +108,20 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
 
   const results = useMemo(() => {
     const query = typedQuery.trim().toLowerCase();
+
     if (!query) return [];
 
     const terms = query.split(/\s+/);
 
     const rank = (title) => {
       const t = title.toLowerCase();
+
       if (t.startsWith(query)) return 0;
-      if (t.split(/\s+/).some((word) => word.startsWith(query))) return 1;
+
+      if (t.split(/\s+/).some((word) => word.startsWith(query))) {
+        return 1;
+      }
+
       return 2;
     };
 
@@ -85,10 +130,13 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
         const title = (video.title || "").toLowerCase();
         return terms.every((term) => title.includes(term));
       })
-      .sort((a, b) => rank(a.title || "") - rank(b.title || ""));
+      .sort(
+        (a, b) =>
+          rank(a.title || "") - rank(b.title || "")
+      );
   }, [typedQuery, allVideos]);
 
-  const suggestions = showAll ? results : results.slice(0, SUGGESTION_LIMIT);
+  const suggestions = results.slice(0, SUGGESTION_LIMIT);
 
   const items = hasTyped
     ? suggestions.map((video) => ({
@@ -96,18 +144,28 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
         text: video.title,
         video,
       }))
-    : searchHistory.map((text) => ({ type: "history", text }));
+    : searchHistory.map((item) => ({
+        type: "history",
+        text: item.text,
+        video: item.video,
+      }));
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
-      if (searchRef.current && !searchRef.current.contains(event.target)) {
+      if (
+        searchRef.current &&
+        !searchRef.current.contains(event.target)
+      ) {
         setShowSuggestions(false);
         setActiveIndex(-1);
       }
     };
 
     document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+    };
   }, []);
 
   const persistHistory = (updated) => {
@@ -115,66 +173,66 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
     localStorage.setItem("searchHistory", JSON.stringify(updated));
   };
 
-  const saveSearchHistory = (query) => {
-    persistHistory(
-      [
-        query,
-        ...searchHistory.filter(
-          (item) => item.toLowerCase() !== query.toLowerCase()
-        ),
-      ].slice(0, MAX_HISTORY)
-    );
+  const saveSearchHistory = (query, video = null) => {
+    if (!query?.trim()) return;
+
+    const updated = [
+      { text: query, video },
+      ...searchHistory.filter(
+        (item) =>
+          item.text?.toLowerCase() !== query.toLowerCase()
+      ),
+    ].slice(0, MAX_HISTORY);
+
+    persistHistory(updated);
   };
 
   const removeFromHistory = (item) => {
-    persistHistory(searchHistory.filter((h) => h !== item));
+    persistHistory(
+      searchHistory.filter((h) => h.text !== item)
+    );
   };
 
   const runSearch = (value) => {
     const query = value.trim();
+
     if (!query) return;
 
-    saveSearchHistory(query);
+    const relatedVideo =
+      allVideos.find((video) =>
+        (video.title || "")
+          .toLowerCase()
+          .includes(query.toLowerCase())
+      ) || null;
+
+    saveSearchHistory(query, relatedVideo);
+
     setSearchQuery(query);
     setTypedQuery(query);
     setActiveIndex(-1);
-    setShowAll(false);
     setShowSuggestions(false);
     setMobileSearchOpen(false);
 
     navigate(`/search?q=${encodeURIComponent(query)}`);
   };
 
-  const openVideo = (video) => {
-    if (!video?._id) return;
-
-    saveSearchHistory(video.title);
-    setShowSuggestions(false);
-    setShowAll(false);
-    setActiveIndex(-1);
-    setMobileSearchOpen(false);
-
-    if (onVideoSelect) {
-      onVideoSelect(video);
-    }
-
-    navigate(`/watch/${video._id}`, {
-      state: { video },
-    });
-  };
-
+  // Selecting a suggestion opens Search Results, not Watch page.
   const handleItemClick = (item) => {
-    if (item.type === "video") {
-      openVideo(item.video);
-    } else {
+    if (item?.text) {
       runSearch(item.text);
     }
   };
 
+  const handleSuggestionClick = (video) => {
+    if (!video?.title) return;
+
+    runSearch(video.title);
+  };
+
+  // Enter and search button always open the Search Results page.
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    const active = items[activeIndex];
-    runSearch(active ? active.text : searchQuery);
+    runSearch(searchQuery);
   };
 
   const handleKeyDown = (e) => {
@@ -189,38 +247,32 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setShowSuggestions(true);
-      const next = activeIndex + 1 >= items.length ? -1 : activeIndex + 1;
+
+      const next =
+        activeIndex + 1 >= items.length
+          ? -1
+          : activeIndex + 1;
+
       setActiveIndex(next);
-      setSearchQuery(next === -1 ? typedQuery : items[next].text);
+      setSearchQuery(
+        next === -1 ? typedQuery : items[next].text
+      );
     }
 
     if (e.key === "ArrowUp") {
       e.preventDefault();
       setShowSuggestions(true);
-      const prev = activeIndex - 1 < -1 ? items.length - 1 : activeIndex - 1;
-      setActiveIndex(prev);
-      setSearchQuery(prev === -1 ? typedQuery : items[prev].text);
-    }
 
-    if (e.key === "Enter" && activeIndex >= 0) {
-      e.preventDefault();
-      handleItemClick(items[activeIndex]);
-    }
-  };
+      const previous =
+        activeIndex - 1 < -1
+          ? items.length - 1
+          : activeIndex - 1;
 
-  const renderTitle = (text) => {
-    const base = typedQuery.trim();
-
-    if (base && text.toLowerCase().startsWith(base.toLowerCase())) {
-      return (
-        <>
-          {text.slice(0, base.length)}
-          <b>{text.slice(base.length)}</b>
-        </>
+      setActiveIndex(previous);
+      setSearchQuery(
+        previous === -1 ? typedQuery : items[previous].text
       );
     }
-
-    return text;
   };
 
   const toggleMobileSearch = () => {
@@ -231,14 +283,12 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+
     setUser(null);
     setShowProfileMenu(false);
+
     navigate("/login");
   };
-
-  const dropdownVisible =
-    showSuggestions &&
-    (!hasTyped || suggestions.length > 0 || showAll || !videosLoaded);
 
   return (
     <nav className="navbar">
@@ -249,16 +299,27 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
           type="button"
           aria-label="Toggle menu"
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
             <path d="M3 6h18M3 12h18M3 18h18" />
           </svg>
         </button>
 
         <Link to="/" className="logo" aria-label="YouTube Home">
-          <svg className="youtube-logo-icon" viewBox="0 0 90 64">
-            <rect x="2" y="8" width="86" height="48" rx="13" fill="#FF0033" />
+          <svg
+            className="youtube-logo-icon"
+            viewBox="0 0 90 64"
+          >
+            <rect
+              x="2"
+              y="8"
+              width="86"
+              height="48"
+              rx="13"
+              fill="#FF0033"
+            />
             <path d="M38 21L62 32L38 43Z" fill="white" />
           </svg>
+
           <span>YouTube</span>
           <sup className="logo-country">PK</sup>
         </Link>
@@ -270,10 +331,7 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
         onClick={toggleMobileSearch}
         aria-label="Open search"
       >
-        <svg viewBox="0 0 24 24">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-4-4" />
-        </svg>
+        <Search size={22} />
       </button>
 
       <div className="navbar-center">
@@ -283,7 +341,10 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
           }`}
           ref={searchRef}
         >
-          <form className="search-box" onSubmit={handleSearchSubmit}>
+          <form
+            className="search-box"
+            onSubmit={handleSearchSubmit}
+          >
             <input
               type="text"
               placeholder="Search"
@@ -293,12 +354,14 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
                 setSearchQuery(e.target.value);
                 setTypedQuery(e.target.value);
                 setActiveIndex(-1);
-                setShowAll(false);
                 setShowSuggestions(true);
               }}
               onFocus={() => {
                 setShowSuggestions(true);
-                if (Date.now() - lastLoadRef.current > REFRESH_TIME) {
+
+                if (
+                  Date.now() - lastLoadRef.current > REFRESH_TIME
+                ) {
                   loadVideos();
                 }
               }}
@@ -306,89 +369,181 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
               aria-label="Search uploaded videos"
             />
 
-            <button type="submit" className="search-submit" aria-label="Search">
-              <svg viewBox="0 0 24 24">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-4-4" />
-              </svg>
+            <button
+              type="submit"
+              className="search-submit"
+              aria-label="Search"
+            >
+              <Search size={20} />
             </button>
           </form>
 
-          {dropdownVisible && (
-            <div className="search-suggestions">
-              {!hasTyped && (
-                <>
-                  {searchHistory.length === 0 && (
-                    <div className="search-message">No recent searches</div>
-                  )}
-
-                  {items.map((item, index) => (
-                    <div
-                      key={`${item.text}-${index}`}
-                      className="search-suggestion-item"
-                      onMouseEnter={() => setActiveIndex(index)}
-                      onClick={() => handleItemClick(item)}
+          {/* Search Suggestions */}
+          {showSuggestions &&
+            hasTyped &&
+            (!videosLoaded || suggestions.length > 0) && (
+              <div
+                style={{
+                  position: "absolute",
+                  top: "calc(100% + 6px)",
+                  left: "2px",
+                  right: "54px",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #e5e5e5",
+                  borderRadius: "12px",
+                  boxShadow: "0 6px 20px rgba(0, 0, 0, 0.12)",
+                  zIndex: 1200,
+                  padding: "6px 0",
+                  maxHeight: "300px",
+                  overflowY: "auto",
+                }}
+              >
+                {!videosLoaded ? (
+                  <div className="suggestion-skeleton-list">
+                    {Array.from({ length: 4 }).map((_, index) => (
+                      <div
+                        className="suggestion-skeleton"
+                        key={index}
+                      >
+                        <div className="suggestion-skeleton-icon"></div>
+                        <div className="suggestion-skeleton-line"></div>
+                        <div className="suggestion-skeleton-thumbnail"></div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  suggestions.map((video) => (
+                    <button
+                      key={video._id || video.id}
+                      type="button"
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        handleSuggestionClick(video);
+                      }}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "10px",
+                        width: "100%",
+                        padding: "7px 14px",
+                        border: "none",
+                        backgroundColor: "transparent",
+                        textAlign: "left",
+                        cursor: "pointer",
+                        color: "#0f0f0f",
+                        fontSize: "13.5px",
+                        transition: "background-color 0.12s ease",
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.backgroundColor = "#f2f2f2";
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.backgroundColor = "transparent";
+                      }}
                     >
-                      <span>◷</span>
-                      <span className="suggestion-text">{item.text}</span>
-                      <button
-                        type="button"
-                        aria-label={`Remove ${item.text}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          removeFromHistory(item.text);
+                      <span
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "10px",
+                          minWidth: 0,
+                          flex: 1,
                         }}
                       >
-                        ✕
-                      </button>
-                    </div>
-                  ))}
-                </>
-              )}
+                        <Search
+                          size={14}
+                          color="#606060"
+                          style={{ flexShrink: 0 }}
+                        />
 
-              {hasTyped && !videosLoaded && (
-                <div className="search-message">Loading...</div>
-              )}
-
-              {hasTyped && videosLoaded && showAll && suggestions.length === 0 && (
-                <div className="search-message">No videos found</div>
-              )}
-
-              {hasTyped &&
-                items.map((item, index) => (
-                  <div
-                    key={item.video._id}
-                    className="search-suggestion-item"
-                    style={{
-                      background:
-                        index === activeIndex ? "#3f3f3f" : "transparent",
-                    }}
-                    onMouseEnter={() => setActiveIndex(index)}
-                    onClick={() => handleItemClick(item)}
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <circle cx="11" cy="11" r="7" />
-                      <path d="m20 20-4-4" />
-                    </svg>
-                    <span className="suggestion-text">
-                      {renderTitle(item.text)}
-                    </span>
-                    {showAll && item.video.user?.name && (
-                      <span className="suggestion-channel">
-                        {item.video.user.name}
+                        <span
+                          style={{
+                            fontWeight: 500,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {video.title}
+                        </span>
                       </span>
-                    )}
-                  </div>
-                ))}
+
+                      {getThumbnail(video) && (
+                        <img
+                          src={getThumbnail(video)}
+                          alt={video.title || "Video"}
+                          style={{
+                            width: "40px",
+                            height: "24px",
+                            objectFit: "cover",
+                            borderRadius: "4px",
+                            flexShrink: 0,
+                          }}
+                        />
+                      )}
+                    </button>
+                  ))
+                )}
+              </div>
+            )}
+
+          {/* Recent Search History */}
+          {showSuggestions && !hasTyped && (
+            <div className="search-suggestions">
+              <div className="search-message">
+                Recent searches
+              </div>
+
+              {items.length === 0 && (
+                <div className="search-message">
+                  No recent searches
+                </div>
+              )}
+
+              {items.map((item, index) => (
+                <div
+                  key={`${item.text}-${index}`}
+                  className="search-suggestion-item history-item"
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onClick={() => handleItemClick(item)}
+                >
+                  {getThumbnail(item.video) ? (
+                    <img
+                      src={getThumbnail(item.video)}
+                      alt={item.video?.title || "Video"}
+                      className="history-thumbnail"
+                    />
+                  ) : (
+                    <span className="history-icon">◷</span>
+                  )}
+
+                  <span className="suggestion-text">
+                    {item.text}
+                  </span>
+
+                  <button
+                    type="button"
+                    aria-label={`Remove ${item.text}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      removeFromHistory(item.text);
+                    }}
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
             </div>
           )}
         </div>
 
-        <button className="mic-btn" type="button" aria-label="Voice search">
-          <svg viewBox="0 0 24 24">
-            <rect x="9" y="2" width="6" height="13" rx="3" />
-            <path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6" />
-          </svg>
+        <button
+          type="button"
+          className="icon-button mic-button mic-btn"
+          aria-label="Voice search"
+        >
+          <Mic size={23} />
         </button>
       </div>
 
@@ -419,11 +574,15 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
           <>
             <button
               className="profile"
-              onClick={() => setShowProfileMenu((previous) => !previous)}
+              onClick={() =>
+                setShowProfileMenu((previous) => !previous)
+              }
               type="button"
               aria-label="Profile"
             >
-              {(user.name || user.username || "U").charAt(0).toUpperCase()}
+              {(user.name || user.username || "U")
+                .charAt(0)
+                .toUpperCase()}
             </button>
 
             {showProfileMenu && (
@@ -431,7 +590,11 @@ function Navbar({ onMenuClick, onUploadClick, onVideoSelect }) {
                 <p>{user.name || user.username || "User"}</p>
                 <p>{user.email}</p>
                 <hr />
-                <button onClick={handleLogout} type="button">
+
+                <button
+                  onClick={handleLogout}
+                  type="button"
+                >
                   Sign out
                 </button>
               </div>
