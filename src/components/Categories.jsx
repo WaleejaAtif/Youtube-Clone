@@ -2,9 +2,9 @@ import { useState } from "react";
 import "./Categories.css";
 
 function Categories() {
-  const [activeCategory, setActiveCategory] = useState("Race Car");
+  const [activeCategory, setActiveCategory] = useState("All");
 
-  const categories = ["All","Race Car", "Animation", "Nothing Ahead"];
+  const categories = ["All", "Race Car", "Animation", "Nothing Ahead"];
 
   return (
     <div className="categories">
