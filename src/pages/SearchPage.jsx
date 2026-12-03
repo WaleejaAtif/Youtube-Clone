@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import Sidebar from "../components/Sidebar";
 import VideoCard from "../components/VideoCard";
 import VideoSkeleton from "../components/VideoSkeleton";
 import "./SearchPage.css";
@@ -15,6 +16,14 @@ function SearchPage() {
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+
+  const filters = [
+    "All",
+    "Videos",
+    "Recently uploaded",
+  ];
 
   useEffect(() => {
     const fetchVideos = async () => {
@@ -62,38 +71,70 @@ function SearchPage() {
     });
   };
 
+  const displayedVideos =
+    activeFilter === "All" || activeFilter === "Videos"
+      ? filteredVideos
+      : filteredVideos;
+
   return (
     <div className="search-page">
-      <Navbar />
+      <Navbar onMenuClick={() => setSidebarOpen((previous) => !previous)} />
 
-      <main className="search-results-container">
-        <h2>Search results for: "{query}"</h2>
-
-        {loading ? (
-          <div className="search-results-grid">
-            {Array.from({ length: 6 }).map((_, index) => (
-              <VideoSkeleton key={index} />
-            ))}
-          </div>
-        ) : error ? (
-          <p className="search-status">{error}</p>
-        ) : filteredVideos.length === 0 ? (
-          <div className="search-empty">
-            <h3>No results found</h3>
-            <p>Try different keywords or check your spelling.</p>
-          </div>
-        ) : (
-          <div className="search-results-grid">
-            {filteredVideos.map((video) => (
-              <VideoCard
-                key={video._id}
-                video={video}
-                onVideoClick={handleVideoClick}
-              />
-            ))}
-          </div>
+      <div className="search-page-layout">
+        {sidebarOpen && (
+          <aside className="search-sidebar">
+            <Sidebar isOpen={true} />
+          </aside>
         )}
-      </main>
+
+        <main className="search-results-container">
+          <div className="search-filter-bar">
+            {filters.map((filter) => (
+              <button
+                key={filter}
+                className={
+                  activeFilter === filter
+                    ? "search-filter active"
+                    : "search-filter"
+                }
+                onClick={() => setActiveFilter(filter)}
+                type="button"
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+
+          <div className="search-results-heading">
+            <h2>Search results for: "{query}"</h2>
+          </div>
+
+          {loading ? (
+            <div className="search-results-grid">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <VideoSkeleton key={index} />
+              ))}
+            </div>
+          ) : error ? (
+            <p className="search-status">{error}</p>
+          ) : displayedVideos.length === 0 ? (
+            <div className="search-empty">
+              <h3>No results found</h3>
+              <p>Try different keywords or check your spelling.</p>
+            </div>
+          ) : (
+            <div className="search-results-grid">
+              {displayedVideos.map((video) => (
+                <VideoCard
+                  key={video._id}
+                  video={video}
+                  onVideoClick={handleVideoClick}
+                />
+              ))}
+            </div>
+          )}
+        </main>
+      </div>
     </div>
   );
 }

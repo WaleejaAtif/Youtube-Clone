@@ -6,6 +6,11 @@
   color: white;
 }
 
+.video-thumbnail-wrapper {
+  position: relative;
+  width: 100%;
+}
+
 .video-thumbnail {
   display: block;
   width: 100%;
@@ -56,67 +61,109 @@
   transition: 0.3s;
 }
 
-/* Video thumbnail and three-dot menu */
-.video-thumbnail-wrapper {
-  position: relative;
-  width: 100%;
-}
+/* Three-dot button */
 
 .video-menu-button {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 34px;
-  height: 34px;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
   border: none;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.75);
-  color: white;
-  font-size: 25px;
-  cursor: pointer;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: background 0.15s ease, opacity 0.15s ease;
   z-index: 5;
 }
 
-.video-menu-button:hover {
-  background: #444;
+.video-card:hover .video-menu-button,
+.video-menu-button:focus-visible {
+  opacity: 1;
 }
+
+.video-menu-button:hover {
+  background: #383838;
+}
+
+/* YouTube-style dropdown */
 
 .video-menu {
   position: absolute;
-  top: 45px;
+  top: 42px;
   right: 8px;
-  width: 220px;
-  background: #282828;
-  border-radius: 10px;
+  width: 210px;
+  max-height: 300px;
+  overflow-y: auto;
   padding: 6px 0;
-  z-index: 10;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  background: #282828;
+  color: #f1f1f1;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  z-index: 100;
 }
 
 .video-menu-item {
-  width: 100%;
-  padding: 11px 14px;
   display: flex;
   align-items: center;
   gap: 14px;
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
   border: none;
   background: transparent;
-  color: white;
+  color: #f1f1f1;
   font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
   text-align: left;
+  white-space: nowrap;
   cursor: pointer;
-}
-
-.video-menu-item span {
-  width: 20px;
-  font-size: 17px;
-  text-align: center;
+  transition: background 0.12s ease;
 }
 
 .video-menu-item:hover {
-  background: #414141;
+  background: #3f3f3f;
 }
 
+.video-menu-item svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: #f1f1f1;
+}
+
+/* Owner-only delete option */
+
+.video-menu-item.delete-menu-item {
+  border-top: 1px solid #454545;
+  margin-top: 5px;
+  padding-top: 5px;
+  color: #ff8585;
+}
+
+.video-menu-item.delete-menu-item svg {
+  color: #ff8585;
+}
+
+/* Subtle scrollbar */
+
+.video-menu::-webkit-scrollbar {
+  width: 5px;
+}
+
+.video-menu::-webkit-scrollbar-thumb {
+  background: #606060;
+  border-radius: 10px;
+}
+
+.video-menu::-webkit-scrollbar-track {
+  background: transparent;
+}

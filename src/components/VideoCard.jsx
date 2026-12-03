@@ -1,5 +1,12 @@
 
 import { useState, useEffect, useRef } from "react";
+import {
+  ListVideo,
+  Bookmark,
+  Download,
+  Share2,
+  Trash2,
+} from "lucide-react";
 import "./VideoCard.css";
 
 function VideoCard({ video, onVideoClick }) {
@@ -12,7 +19,6 @@ function VideoCard({ video, onVideoClick }) {
     loggedInUser?.id &&
     String(video.user?._id || video.user) === String(loggedInUser.id);
 
-  // Close menu when clicking outside
   useEffect(() => {
     const handleOutsideClick = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) {
@@ -21,13 +27,9 @@ function VideoCard({ video, onVideoClick }) {
     };
 
     document.addEventListener("mousedown", handleOutsideClick);
-
-    return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
-    };
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
 
-  // Delete video
   const handleDelete = async () => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this video?"
@@ -40,9 +42,7 @@ function VideoCard({ video, onVideoClick }) {
 
       const response = await fetch(`/api/videos/${video._id}`, {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
       });
 
       const data = await response.json();
@@ -58,43 +58,31 @@ function VideoCard({ video, onVideoClick }) {
     }
   };
 
-  const handleMenuAction = (e, action) => {
+  const handleMenuAction = async (e, action) => {
     e.stopPropagation();
 
     switch (action) {
-      case "Download":
-        window.open(video.videoUrl, "_blank");
+      case "Add to queue":
+        alert("Video added to queue!");
         break;
 
       case "Save to playlist":
         alert("Playlist functionality will be added next.");
         break;
 
-      case "Add to queue":
-        alert("Video added to queue!");
-        break;
-
-      case "Save to Watch Later":
-        alert("Watch Later functionality will be added next.");
+      case "Download":
+        window.open(video.videoUrl, "_blank");
         break;
 
       case "Share":
-        navigator.clipboard.writeText(
-          `${window.location.origin}/?video=${video._id}`
-        );
-        alert("Video link copied!");
-        break;
-
-      case "Not interested":
-        alert("Video hidden from your recommendations.");
-        break;
-
-      case "Don't recommend channel":
-        alert("Channel hidden from your recommendations.");
-        break;
-
-      case "Report":
-        alert("Report functionality will be added next.");
+        try {
+          await navigator.clipboard.writeText(
+            `${window.location.origin}/?video=${video._id}`
+          );
+          alert("Video link copied!");
+        } catch {
+          alert("Could not copy video link.");
+        }
         break;
 
       case "Delete":
@@ -109,17 +97,13 @@ function VideoCard({ video, onVideoClick }) {
     setMenuOpen(false);
   };
 
-  const menuItems = [
-    ["⬇", "Download"],
-    ["▤", "Save to playlist"],
-    ["☷", "Add to queue"],
-    ["◷", "Save to Watch Later"],
-    ["↗", "Share"],
-    ["◉", "Not interested"],
-    ["⊘", "Don't recommend channel"],
-    ["⚑", "Report"],
-    ...(isOwner ? [["🗑", "Delete"]] : []),
-  ];
+ const menuItems = [
+  [ListVideo, "Add to queue"],
+  [Bookmark, "Save to playlist"],
+  [Download, "Download"],
+  [Share2, "Share"],
+  ...(isOwner ? [[Trash2, "Delete"]] : []),
+];
 
   return (
     <div
@@ -137,6 +121,8 @@ function VideoCard({ video, onVideoClick }) {
 
         <button
           className="video-menu-button"
+          type="button"
+          aria-label="Video options"
           onClick={(e) => {
             e.stopPropagation();
             setMenuOpen((previous) => !previous);
@@ -150,14 +136,17 @@ function VideoCard({ video, onVideoClick }) {
             className="video-menu"
             onClick={(e) => e.stopPropagation()}
           >
-            {menuItems.map(([icon, label]) => (
+            {menuItems.map(([Icon, label]) => (
               <button
-                className="video-menu-item"
+                className={`video-menu-item ${
+                  label === "Delete" ? "delete-menu-item" : ""
+                }`}
+                type="button"
                 key={label}
                 onClick={(e) => handleMenuAction(e, label)}
               >
-                <span>{icon}</span>
-                {label}
+                <Icon size={19} strokeWidth={1.8} />
+                <span>{label}</span>
               </button>
             ))}
           </div>
