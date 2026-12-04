@@ -14,6 +14,7 @@ function WatchPage() {
   const [videos, setVideos] = useState([]);
   const [comment, setComment] = useState("");
   const [comments, setComments] = useState([]);
+  const [deletingComment, setDeletingComment] = useState(null);
 
   // Player states
   const [isPlaying, setIsPlaying] = useState(false);
@@ -27,6 +28,30 @@ function WatchPage() {
   const [isTheatre, setIsTheatre] = useState(false);
   const [captionsOn, setCaptionsOn] = useState(false);
   const [captionAvailable, setCaptionAvailable] = useState(false);
+
+  // Fetch comments from backend
+  useEffect(() => {
+    const fetchComments = async () => {
+      try {
+        setComments([]);
+
+        const response = await fetch(`/api/videos/${id}/comments`);
+
+        if (!response.ok) {
+          throw new Error("Failed to load comments");
+        }
+
+        const data = await response.json();
+        setComments(data);
+      } catch (error) {
+        console.error("Comments loading error:", error);
+      }
+    };
+
+    if (id) {
+      fetchComments();
+    }
+  }, [id]);
 
   // Fetch videos
   useEffect(() => {
@@ -94,16 +119,15 @@ function WatchPage() {
   };
 
   // Click directly on video to play / pause
-const handlePlayerClick = () => {
-  togglePlay();
-};
+  const handlePlayerClick = () => {
+    togglePlay();
+  };
 
   // Keyboard controls: Enter and Space
   useEffect(() => {
     const handleKeyboard = (e) => {
       const tag = e.target.tagName;
 
-      // Don't interrupt inputs, buttons or other controls
       if (
         ["INPUT", "TEXTAREA", "BUTTON", "SELECT"].includes(tag) ||
         e.target.isContentEditable
@@ -297,20 +321,92 @@ const handlePlayerClick = () => {
     if (nextVideo) handleVideoClick(nextVideo);
   };
 
-  // Comments
-  const handleCommentSubmit = (e) => {
+  // Submit comment to backend
+  const handleCommentSubmit = async (e) => {
     e.preventDefault();
 
     if (!comment.trim()) return;
 
-    const newComment = {
-      id: Date.now(),
-      text: comment.trim(),
-      user: JSON.parse(localStorage.getItem("user") || "null"),
-    };
+    try {
+      const token = localStorage.getItem("token");
 
-    setComments((previous) => [newComment, ...previous]);
-    setComment("");
+      if (!token) {
+        alert("Please login first to comment.");
+        return;
+      }
+
+      const response = await fetch(`/api/videos/${id}/comments`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          text: comment.trim(),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to post comment");
+      }
+
+      setComments((previous) => [...previous, data]);
+      setComment("");
+    } catch (error) {
+      alert(error.message);
+    }
+  };
+
+  // Delete a comment (comment owner or video owner only)
+  const handleDeleteComment = async (commentId) => {
+    const confirmDelete = window.confirm("Are you sure you want to delete this comment?");
+    if (!confirmDelete) return;
+
+    try {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        alert("Please login first.");
+        return;
+      }
+
+      setDeletingComment(commentId);
+      const response = await fetch(`/api/videos/${id}/comments/${commentId}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || "Failed to delete comment");
+
+      setComments((previous) => previous.filter((item) => item._id !== commentId));
+    } catch (error) {
+      alert(error.message);
+    } finally {
+      setDeletingComment(null);
+    }
+  };
+
+  const loggedInUser = JSON.parse(localStorage.getItem("user") || "null");
+
+  const canDeleteComment = (item) => {
+    if (!loggedInUser?._id) return false;
+    const commentOwnerId = item.user?._id || item.user;
+    const videoOwnerId = video.user?._id || video.user;
+    return (
+      String(commentOwnerId) === String(loggedInUser._id) ||
+      String(videoOwnerId) === String(loggedInUser._id)
+    );
+  };
+
+  const formatCommentTime = (date) => {
+    if (!date) return "";
+    const seconds = Math.max(0, Math.floor((Date.now() - new Date(date).getTime()) / 1000));
+    if (seconds < 60) return "just now";
+    if (seconds < 3600) return `${Math.floor(seconds / 60)} minutes ago`;
+    if (seconds < 86400) return `${Math.floor(seconds / 3600)} hours ago`;
+    if (seconds < 604800) return `${Math.floor(seconds / 86400)} days ago`;
+    return new Date(date).toLocaleDateString();
   };
 
   if (!video) {
@@ -324,10 +420,6 @@ const handlePlayerClick = () => {
 
   const recommendations = videos.filter(
     (item) => String(item._id) !== String(video._id)
-  );
-
-  const loggedInUser = JSON.parse(
-    localStorage.getItem("user") || "null"
   );
 
   return (
@@ -347,7 +439,7 @@ const handlePlayerClick = () => {
               src={video.videoUrl}
               autoPlay={autoPlay}
               playsInline
-             onClick={handlePlayerClick}
+              onClick={handlePlayerClick}
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
               onTimeUpdate={handleTimeUpdate}
@@ -592,14 +684,35 @@ const handlePlayerClick = () => {
 
             <div className="comments-list">
               {comments.map((item) => (
-                <div className="comment-item" key={item.id}>
-                  <div className="watch-avatar">
+                <div className="comment-item" key={item._id}>
+                  <div className="watch-avatar comment-avatar">
                     {(item.user?.name || "U").charAt(0).toUpperCase()}
                   </div>
 
-                  <div>
-                    <strong>{item.user?.name || "User"}</strong>
-                    <p>{item.text}</p>
+                  <div className="comment-content">
+                    <div className="comment-user-info">
+                      <strong>{item.user?.name || "User"}</strong>
+                      <span className="comment-time">{formatCommentTime(item.createdAt)}</span>
+                    </div>
+
+                    <p className="comment-text">{item.text}</p>
+
+                    <div className="comment-actions">
+                      <button type="button" className="comment-action">👍 <span>Like</span></button>
+                      <button type="button" className="comment-action" aria-label="Dislike">👎</button>
+                      <button type="button" className="comment-action">Reply</button>
+
+                      {canDeleteComment(item) && (
+                        <button
+                          type="button"
+                          className="comment-delete"
+                          onClick={() => handleDeleteComment(item._id)}
+                          disabled={deletingComment === item._id}
+                        >
+                          {deletingComment === item._id ? "Deleting..." : "Delete"}
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}

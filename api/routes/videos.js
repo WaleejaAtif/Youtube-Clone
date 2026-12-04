@@ -115,6 +115,103 @@ router.post("/", authMiddleware, async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 });
+// Delete a comment
+router.delete(
+  "/:id/comments/:commentId",
+  authMiddleware,
+  async (req, res) => {
+    try {
+      const { id, commentId } = req.params;
+
+      const video = await Video.findById(id);
+
+      if (!video) {
+        return res.status(404).json({ message: "Video not found" });
+      }
+
+      const comment = video.comments.id(commentId);
+
+      if (!comment) {
+        return res.status(404).json({ message: "Comment not found" });
+      }
+
+      const isCommentOwner = comment.user.toString() === req.userId;
+      const isVideoOwner = video.user.toString() === req.userId;
+
+      if (!isCommentOwner && !isVideoOwner) {
+        return res.status(403).json({
+          message: "You are not allowed to delete this comment",
+        });
+      }
+
+      comment.deleteOne();
+      await video.save();
+
+      res.json({ message: "Comment deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: error.message });
+    }
+  }
+);
+
+// Get comments for a specific video
+router.get("/:id/comments", async (req, res) => {
+  try {
+    const video = await Video.findById(req.params.id)
+      .populate("comments.user", "name");
+
+    if (!video) {
+      return res.status(404).json({
+        message: "Video not found",
+      });
+    }
+
+    res.json(video.comments);
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
+
+// Add a comment to a video
+router.post("/:id/comments", authMiddleware, async (req, res) => {
+  try {
+    const { text } = req.body;
+
+    if (!text || !text.trim()) {
+      return res.status(400).json({
+        message: "Comment cannot be empty",
+      });
+    }
+
+    const video = await Video.findById(req.params.id);
+
+    if (!video) {
+      return res.status(404).json({
+        message: "Video not found",
+      });
+    }
+
+    video.comments.push({
+      text: text.trim(),
+      user: req.userId,
+    });
+
+    await video.save();
+
+    await video.populate("comments.user", "name");
+
+    const newComment = video.comments[video.comments.length - 1];
+
+    res.status(201).json(newComment);
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
+
 
 
 // Delete video (only the owner can delete it)

@@ -1,16 +1,20 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Chatbot.css";
 
 const API_URL = "/api/chatbot";
 
 function Chatbot() {
+  const navigate = useNavigate();
+
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([
     {
       role: "assistant",
       content: "Hi! I'm your YouTube Assistant. How can I help you?",
+      recommendations: [],
     },
   ]);
   const [loading, setLoading] = useState(false);
@@ -39,7 +43,10 @@ function Chatbot() {
         },
         body: JSON.stringify({
           message: userMessage,
-          history: messages,
+          history: messages.map(({ role, content }) => ({
+            role,
+            content,
+          })),
         }),
       });
 
@@ -51,7 +58,11 @@ function Chatbot() {
 
       setMessages([
         ...updatedMessages,
-        { role: "assistant", content: data.reply },
+        {
+          role: "assistant",
+          content: data.reply,
+          recommendations: data.recommendations || [],
+        },
       ]);
     } catch (error) {
       setMessages([
@@ -59,6 +70,7 @@ function Chatbot() {
         {
           role: "assistant",
           content: error.message || "Unable to connect. Please try again.",
+          recommendations: [],
         },
       ]);
     } finally {
@@ -87,13 +99,34 @@ function Chatbot() {
                   item.role === "user" ? "user-message" : "bot-message"
                 }
               >
-                {item.content}
+                <div>{item.content}</div>
+
+                {item.recommendations?.length > 0 && (
+                  <div className="chatbot-recommendations">
+                    <h4>Recommended Videos</h4>
+
+                    {item.recommendations.map((video) => (
+                      <button
+                        key={video._id}
+                        className="chatbot-video-card"
+                        onClick={() => {
+                          setIsOpen(false);
+                          navigate(`/watch/${video._id}`);
+                        }}
+                      >
+                        <strong>{video.title}</strong>
+                        <span>
+                          {video.description || "No description available."}
+                        </span>
+                        <small>Click to watch →</small>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
 
-            {loading && (
-              <div className="bot-message">Typing...</div>
-            )}
+            {loading && <div className="bot-message">Typing...</div>}
           </div>
 
           <form className="chatbot-input" onSubmit={handleSubmit}>
